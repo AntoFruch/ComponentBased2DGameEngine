@@ -9,8 +9,8 @@
 #include "Animation/AnimatorTreeManager.h"
 #include "Collisions/CollisionsManager.h"
 #include "Input/InputManager.h"
-#include "Render/ResourceManager.h"
-#include "Render/RenderManager.h"
+#include "Rendering/ResourceManager.h"
+#include "Rendering/RenderManager.h"
 #include "Scene/SceneManager.h"
 
 class GameContext {

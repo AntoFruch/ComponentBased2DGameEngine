@@ -8,8 +8,6 @@
 #include "Game.h"
 // What users can use
 #include "Scene/GameObject.h"
-#include "Scene/Transform.h"
-#include "Components/Component.h"
 #include "Components/CharacterController.h"
 #include "Components/Renderer.h"
 #include "Components/Animator.h"

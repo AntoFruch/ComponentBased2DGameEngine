@@ -1067,8 +1067,8 @@ add_library(lib_engine
         Input/InputAction.cpp
         Input/InputAction.h
 
-        Render/RenderManager.cpp
-        Render/RenderManager.h
+        Rendering/RenderManager.cpp
+        Rendering/RenderManager.h
         Collisions/CollisionsManager.cpp
         Collisions/CollisionsManager.h
         Animation/AnimatorGraph.cpp

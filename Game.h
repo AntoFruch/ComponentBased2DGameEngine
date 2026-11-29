@@ -5,7 +5,6 @@
 #ifndef COMPONENT_BASED_ARCH_GAME_H
 #define COMPONENT_BASED_ARCH_GAME_H
 #include "GameContext.h"
-#include "Scene/Scene.h"
 #include "TGUI/Backend/SFML-Graphics.hpp"
 
 

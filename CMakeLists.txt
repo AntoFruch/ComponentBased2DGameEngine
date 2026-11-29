@@ -28,8 +28,8 @@ add_library(lib_engine
         Components/CharacterController.h
         Components/Camera.cpp
         Components/Camera.h
-        Render/RenderManager.cpp
-        Render/RenderManager.h
+        Rendering/RenderManager.cpp
+        Rendering/RenderManager.h
         Scene/ComponentFactory.cpp
         Scene/ComponentFactory.h
         Engine.h
@@ -41,8 +41,8 @@ add_library(lib_engine
         GameContext.cpp
         GameContext.h
         Components/ComponentBase.h
-        Render/ResourceManager.cpp
-        Render/ResourceManager.h
+        Rendering/ResourceManager.cpp
+        Rendering/ResourceManager.h
         Parsing/Parser.h
         Parsing/ParserDispatcher.cpp
         Parsing/ParserDispatcher.h
