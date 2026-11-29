@@ -12,11 +12,12 @@
 
 class ComponentFactory {
 public:
-    using Creator = std::function<std::unique_ptr<Component>(const pugi::xml_node& node)>;
+    using AttributeMap = std::unordered_map<std::string, std::string>;
+    using Creator = std::function<std::unique_ptr<Component>(AttributeMap)>;
 
     static bool Register(const std::string& name, Creator creator);
 
-    static std::unique_ptr<Component> Create(const std::string& name, const pugi::xml_node& node);
+    static std::unique_ptr<Component> Create(const std::string& name, const AttributeMap& attributes);
 
 private:
     static std::unordered_map<std::string, Creator>& GetRegistry();

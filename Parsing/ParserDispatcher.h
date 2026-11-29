@@ -17,6 +17,10 @@ public:
     std::vector<std::unique_ptr<GameObject>> parsePrefab(std::string_view filePath) override;
     std::unordered_map<std::string, std::unique_ptr<InputAction>> parseInputAction(std::string_view filePath) override;
     std::unique_ptr<AnimatorGraph> parseAnimationGraph(std::string_view path) override;
+
+private:
+    template <typename Func>
+    auto dispatchByExtension(std::string_view filePath, Func invoke);
 };
 
 

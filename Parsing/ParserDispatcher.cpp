@@ -20,59 +20,49 @@ std::string resolveFileType(std::string_view path)
 
     return std::string(path.substr(dotPos + 1));
 }
+
+template <typename Func>
+auto ParserDispatcher::dispatchByExtension(std::string_view filePath, Func invoke)
+{
+    const std::string extension = resolveFileType(filePath);
+
+    if (extension == "xml") {
+        return invoke(xml);
+    }
+
+    throw IllegalOperationException(std::format("file format {} not supported", extension));
+}
+
 std::unique_ptr<Scene> ParserDispatcher::parseScene(const std::string& filePath, PrefabManager& manager)
 {
-    auto extension = resolveFileType(filePath);
-    if (extension == "xml")
-        return xml.parseScene(filePath, manager);
-    /*
-    if (extension == "json")
-        return json.parseScene(filePath, manager);
-    ...
-    ...
-    */
-    return nullptr;
+    return dispatchByExtension(filePath, [&](auto& parser)
+    {
+        return parser.parseScene(filePath, manager);
+    });
 }
 
 std::vector<std::unique_ptr<GameObject>> ParserDispatcher::parsePrefab(std::string_view filePath)
 {
-    auto extension = resolveFileType(filePath);
-    if (extension == "xml")
-        return xml.parsePrefab(filePath);
-    /*
-    if (extension == "json")
-        return json.parseScene(filePath, manager);
-    ...
-    ...
-    */
-    return std::vector<std::unique_ptr<GameObject>>();
+    return dispatchByExtension(filePath, [&](auto& parser)
+    {
+        return parser.parsePrefab(filePath);
+    });
 }
 
 std::unordered_map<std::string, std::unique_ptr<InputAction>> ParserDispatcher::parseInputAction(
     std::string_view filePath)
 {
-    auto extension = resolveFileType(filePath);
-    if (extension == "xml")
-        return xml.parseInputAction(filePath);
-    /*
-    if (extension == "json")
-        return json.parseScene(filePath, manager);
-    ...
-    ...
-    */
-    return std::unordered_map<std::string, std::unique_ptr<InputAction>>{};
+    return dispatchByExtension(filePath, [&](auto& parser)
+    {
+        return parser.parseInputAction(filePath);
+    });
 }
 
 std::unique_ptr<AnimatorGraph> ParserDispatcher::parseAnimationGraph(std::string_view filePath)
 {
-    auto extension = resolveFileType(filePath);
-    if (extension == "xml")
-        return xml.parseAnimationGraph(filePath);
-    /*
-    if (extension == "json")
-        return json.parseScene(filePath, manager);
-    ...
-    ...
-    */
-    return nullptr;
+    return dispatchByExtension(filePath, [&](auto& parser)
+    {
+        return parser.parseAnimationGraph(filePath);
+    });
 }
+

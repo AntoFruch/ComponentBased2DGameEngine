@@ -5,6 +5,7 @@
 #ifndef COMPONENT_BASED_ARCH_RENDERER_H
 #define COMPONENT_BASED_ARCH_RENDERER_H
 #include <memory>
+#include <string>
 
 #include "ComponentBase.h"
 #include "Scene/ComponentFactory.h"
@@ -43,20 +44,20 @@ public:
 
 private:
     static inline bool s_registered = ComponentFactory::Register(
-        "Renderer", [](const pugi::xml_node& node) -> std::unique_ptr<Component>
+        "Renderer", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component>
         {
             auto ptr = std::make_unique<Renderer>(
-                node.attribute("src").as_string(),
+                attr.at("src"),
                 sf::Vector2f{
-                    node.attribute("anchorX").as_float(),
-                    node.attribute("anchorY").as_float()
+                    std::stof(attr.at("anchorX")),
+                    std::stof(attr.at("anchorY"))
                 },
                 sf::Vector2u{
-                    node.attribute("sprite_w").as_uint(),
-                    node.attribute("sprite_h").as_uint()
+                    static_cast<unsigned int>(std::stoul(attr.at("sprite_w"))),
+                    static_cast<unsigned int>(std::stoul(attr.at("sprite_h"))),
                 },
-                node.attribute("layer").as_int(0),
-                node.attribute("sortOffsetY").as_float(0.f));
+                std::stoi(attr.at("layer")),
+                std::stof(attr.at("sortOffsetY")));
             return ptr;
         });
 };

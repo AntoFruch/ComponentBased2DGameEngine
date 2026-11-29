@@ -21,7 +21,7 @@ public:
     void move(const sf::Vector2f& delta);
 
 private:
-    static inline bool s_registered = ComponentFactory::Register("CharacterController", [](const pugi::xml_node& node) -> std::unique_ptr<Component> {
+    static inline bool s_registered = ComponentFactory::Register("CharacterController", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
         return std::make_unique<CharacterController>();
     });
 };

@@ -46,8 +46,8 @@ private:
     const AnimationState* resolveState(const std::string& target);
     void switchFrame();
 
-    static inline bool s_registered = ComponentFactory::Register("Animator", [](const pugi::xml_node& node) -> std::unique_ptr<Component> {
-        return std::make_unique<Animator>(node.attribute("src").as_string());
+    static inline bool s_registered = ComponentFactory::Register("Animator", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
+        return std::make_unique<Animator>(attr.at("src"));
     });
 };
 

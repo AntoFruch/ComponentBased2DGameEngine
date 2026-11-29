@@ -58,17 +58,17 @@ private:
 
     void debugDraw(sf::RenderWindow& window);
 
-    static inline bool s_registered = ComponentFactory::Register("Collider", [](const pugi::xml_node& node) -> std::unique_ptr<Component> {
+    static inline bool s_registered = ComponentFactory::Register("Collider", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
         return std::make_unique<Collider>(
             sf::Vector2f{
-                node.attribute("x").as_float(),
-                node.attribute("y").as_float(),
+                std::stof(attr.at("x")),
+                std::stof(attr.at("y")),
             },
             sf::Vector2f{
-                node.attribute("width").as_float(),
-                node.attribute("height").as_float(),
+                std::stof(attr.at("width")),
+                std::stof(attr.at("height")),
             },
-            node.attribute("trigger").as_bool()
+            attr.at("trigger") == "true"
         );
     });
 };

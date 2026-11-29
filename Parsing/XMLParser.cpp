@@ -7,6 +7,7 @@
 #include "Scene/ComponentFactory.h"
 #include "Scene/PrefabManager.h"
 #include "Input/StringToKeyMap.h"
+#include <any>
 
 // Scene
 std::vector<std::unique_ptr<GameObject>> parseGameObject(const pugi::xml_node& rootNode)
@@ -54,7 +55,14 @@ std::vector<std::unique_ptr<GameObject>> parseGameObject(const pugi::xml_node& r
             {
                 throw IllegalOperationException("Component node must have a non-empty \"name\" attribute");
             }
-            ptr->addComponent(ComponentFactory::Create(componentName, component));
+
+            ComponentFactory::AttributeMap attributes;
+            for (const auto& attr : component.attributes())
+            {
+                attributes.try_emplace(attr.name(), attr.value());
+            }
+
+            ptr->addComponent(ComponentFactory::Create(componentName, attributes));
         }
 
         if (parentPtr != nullptr)
