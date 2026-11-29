@@ -5,8 +5,6 @@
 #ifndef COMPONENT_BASED_ARCH_SCENE_H
 #define COMPONENT_BASED_ARCH_SCENE_H
 
-#include <pugixml.hpp>
-
 #include "GameObject.h"
 #include "TGUI/Backend/SFML-Graphics.hpp"
 

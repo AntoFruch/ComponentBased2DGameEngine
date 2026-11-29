@@ -46,7 +46,7 @@ private:
     const AnimationState* resolveState(const std::string& target);
     void switchFrame();
 
-    static inline bool s_registered = ComponentFactory::Register("Animator", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
+    static inline bool s_registered = ComponentFactory::Register("Animator", {}, [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
         return std::make_unique<Animator>(attr.at("src"));
     });
 };

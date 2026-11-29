@@ -58,7 +58,11 @@ private:
 
     void debugDraw(sf::RenderWindow& window);
 
-    static inline bool s_registered = ComponentFactory::Register("Collider", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
+    static inline bool s_registered = ComponentFactory::Register("Collider", {
+        {"x", "0"},
+        {"y", "0"},
+        {"trigger", "false"}
+    }, [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
         return std::make_unique<Collider>(
             sf::Vector2f{
                 std::stof(attr.at("x")),

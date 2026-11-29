@@ -61,7 +61,6 @@ std::vector<std::unique_ptr<GameObject>> parseGameObject(const pugi::xml_node& r
             {
                 attributes.try_emplace(attr.name(), attr.value());
             }
-
             ptr->addComponent(ComponentFactory::Create(componentName, attributes));
         }
 

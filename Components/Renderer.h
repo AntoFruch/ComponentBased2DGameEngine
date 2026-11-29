@@ -44,7 +44,14 @@ public:
 
 private:
     static inline bool s_registered = ComponentFactory::Register(
-        "Renderer", [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component>
+        "Renderer",
+        {
+            {"anchorX", "0"},
+            {"anchorY", "0"},
+            {"layer", "0"},
+            {"sortOffsetY", "0"}
+        },
+        [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component>
         {
             auto ptr = std::make_unique<Renderer>(
                 attr.at("src"),

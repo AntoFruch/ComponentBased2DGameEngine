@@ -5,6 +5,7 @@
 #ifndef COMPONENT_BASED_ARCH_XMLPARSER_H
 #define COMPONENT_BASED_ARCH_XMLPARSER_H
 #include "Parser.h"
+#include "pugixml.hpp"
 
 
 class XMLParser : public Parser{
