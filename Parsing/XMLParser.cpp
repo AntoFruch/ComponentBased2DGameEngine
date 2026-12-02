@@ -110,6 +110,27 @@ std::unique_ptr<Scene> XMLParser::parseScene(const std::string& filePath, Prefab
             auto source = obj.attribute("src").as_string();
             auto prefab = manager.getOrParse(source);
 
+            if (obj.attribute("label"))
+            {
+                prefab[0]->setLabel(obj.attribute("label").as_string());
+            }
+            if (obj.attribute("x") || obj.attribute("y"))
+            {
+                prefab[0]->transform.move({obj.attribute("x").as_float(), obj.attribute("y").as_float()});
+            }
+            if (obj.attribute("angle"))
+            {
+                prefab[0]->transform.rotate(sf::degrees(obj.attribute("angle").as_float()));
+            }
+            if (obj.attribute("sx") || obj.attribute("sy"))
+            {
+                prefab[0]->transform.rescale({obj.attribute("sx").as_float(1.f), obj.attribute("sy").as_float(1.f)});
+            }
+            if (obj.attribute("active"))
+            {
+                prefab[0]->setActive(obj.attribute("active").as_bool());
+            }
+
             for (auto& p : prefab)
             {
                 gameObjects.push_back(std::move(p));
@@ -129,27 +150,6 @@ std::vector<std::unique_ptr<GameObject>> XMLParser::parsePrefab(std::string_view
     }
     auto obj = doc.child("GameObject");
     auto objects = parseGameObject(obj);
-
-    if (obj.attribute("label"))
-    {
-        objects[0]->setLabel(obj.attribute("label").as_string());
-    }
-    if (obj.attribute("x") || obj.attribute("y"))
-    {
-        objects[0]->transform.move({obj.attribute("x").as_float(), obj.attribute("y").as_float()});
-    }
-    if (obj.attribute("angle"))
-    {
-        objects[0]->transform.rotate(sf::degrees(obj.attribute("angle").as_float()));
-    }
-    if (obj.attribute("sx") || obj.attribute("sy"))
-    {
-        objects[0]->transform.rescale({obj.attribute("sx").as_float(1.f), obj.attribute("sy").as_float(1.f)});
-    }
-    if (obj.attribute("active"))
-    {
-        objects[0]->setActive(obj.attribute("active").as_bool());
-    }
 
     return objects;
 }
