@@ -10,8 +10,10 @@
 #include <array>
 #include <functional>
 
+#include "Signal.h"
+
 class Collider;
-using TriggerCallback =  std::function<void(const std::vector<Collider*>&, Collider*)>;
+using TriggerSignal = Signal<std::vector<Collider*>&, Collider*>;
 
 class Collider : public ComponentBase<Collider> {
     sf::RectangleShape hitbox;
@@ -24,12 +26,11 @@ class Collider : public ComponentBase<Collider> {
     bool trigger;
 
     /**
-     * @brief function ptr, the function is executed when a trigger collider triggers
-     * must have arguments :
+     * @brief Signal emitted when a trigger collider is hit by one or multiple other colliders.
      * @param hits vector of pointers of hit targets
      * @param self pointer to the trigger
      */
-    TriggerCallback callback;
+    TriggerSignal triggerSignal;
 
 public:
     Collider(const sf::Vector2f& pos, const sf::Vector2f& dimensions, bool trigger);
@@ -44,7 +45,7 @@ public:
 
     [[nodiscard]] bool isTrigger() const;
 
-    void setTriggerCallback(TriggerCallback callback);
+    [[nodiscard]] TriggerSignal& getTriggerSignal();
 
 private:
     friend class CollisionsManager;

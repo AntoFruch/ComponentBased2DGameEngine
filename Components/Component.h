@@ -5,8 +5,8 @@
 #ifndef COMPONENT_BASED_ARCH_COMPONENT_H
 #define COMPONENT_BASED_ARCH_COMPONENT_H
 #include "SFML/System/Time.hpp"
-
 class GameObject;
+class Collider;
 
 class Component {
 public:
@@ -24,6 +24,8 @@ public:
      * @param elapsedTime
      */
     virtual void Update(const sf::Time& elapsedTime);
+
+    virtual void OnTriggerEnter(std::vector<Collider*>&, Collider*);
 
     /**
      * @brief Changes the parent GameObject to go

@@ -53,6 +53,7 @@ add_library(lib_engine
         Input/StringToKeyMap.h
         Animation/AnimatorTreeManager.cpp
         Animation/AnimatorTreeManager.h
+        Signal.h
 )
 
 target_include_directories(lib_engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

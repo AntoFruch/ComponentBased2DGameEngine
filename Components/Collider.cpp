@@ -10,7 +10,8 @@
 #include "GameContext.h"
 #include "Collisions/CollisionsManager.h"
 
-Collider::Collider(const sf::Vector2f& pos, const sf::Vector2f& dimensions, bool trigger) : localPos(pos), trigger(trigger)
+Collider::Collider(const sf::Vector2f& pos, const sf::Vector2f& dimensions, bool trigger)
+    : localPos(pos), trigger(trigger)
 {
     hitbox = sf::RectangleShape();
     hitbox.setSize(dimensions);
@@ -41,13 +42,10 @@ void Collider::Update(const sf::Time& elapsedTime)
 
     if (!isTrigger()) return;
 
-    if (const auto& hitColliders = GameContext::instance()->collisions_manager()->checkTrigger(*this);
+    if (auto hitColliders = GameContext::instance()->collisions_manager()->checkTrigger(*this);
         !hitColliders.empty())
     {
-        if (callback)
-        {
-            callback(hitColliders, this);
-        }
+        triggerSignal.emit(hitColliders, this);
     }
 }
 
@@ -172,9 +170,9 @@ bool Collider::intersects(const Collider& other) const
     return true;
 }
 
-void Collider::setTriggerCallback(std::function<void(const std::vector<Collider*>&, Collider*)> callback)
+TriggerSignal& Collider::getTriggerSignal()
 {
-    this->callback = std::move(callback);
+    return triggerSignal;
 }
 
 void Collider::debugDraw(sf::RenderWindow& window)
