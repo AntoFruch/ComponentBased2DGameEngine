@@ -7,7 +7,7 @@
 #include <iostream>
 
 #include "Collider.h"
-#include "GameContext.h"
+#include "AppContext.h"
 
 Renderer::Renderer(
     const std::string& texture_path,
@@ -15,7 +15,7 @@ Renderer::Renderer(
     const sf::Vector2u& spriteSize,
     int layer,
     float sortOffsetY)
-    : layer(layer), sortOffsetY(sortOffsetY), spriteSize(spriteSize), texture(GameContext::instance()->resource_manager()->getTexture(texture_path))
+    : layer(layer), sortOffsetY(sortOffsetY), spriteSize(spriteSize), texture(AppContext::instance()->resource_manager()->getTexture(texture_path))
 {
     const auto size = static_cast<sf::Vector2f>(spriteSize);
     this->mShape.setSize(size);
@@ -26,7 +26,7 @@ Renderer::Renderer(
 
 Renderer::~Renderer()
 {
-    if (auto* rm = GameContext::instance()->render_manager())
+    if (auto* rm = AppContext::instance()->render_manager())
     {
         rm->unregisterRenderer(this);
     }
@@ -34,7 +34,7 @@ Renderer::~Renderer()
 
 void Renderer::Start()
 {
-    GameContext::instance()->render_manager()->registerRenderer(this);
+    AppContext::instance()->render_manager()->registerRenderer(this);
     cutRect.size = static_cast<sf::Vector2i>(spriteSize);
     setCutRectPos(0, 0);
     mShape.setTextureRect(cutRect);

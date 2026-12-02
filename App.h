@@ -4,16 +4,16 @@
 
 #ifndef COMPONENT_BASED_ARCH_GAME_H
 #define COMPONENT_BASED_ARCH_GAME_H
-#include "GameContext.h"
+#include "AppContext.h"
 #include "TGUI/Backend/SFML-Graphics.hpp"
 
 
-class Game {
+class App {
 public:
-    explicit  Game(const std::string& scenePath);
-    ~Game() = default;
-    Game(const Game &) = delete;
-    Game &operator=(const Game &) = delete;
+    explicit  App(const std::string& scenePath);
+    ~App() = default;
+    App(const App &) = delete;
+    App &operator=(const App &) = delete;
 
     void run();
 
@@ -30,7 +30,7 @@ private:
 
     sf::RenderWindow mWindow{sf::VideoMode({W_WIDTH, W_HEIGHT}), "SFML Application"};
     tgui::Gui gui{mWindow};
-    GameContext mCtx{&mWindow, &gui}; //Raii Pattern
+    AppContext mCtx{&mWindow, &gui}; //Raii Pattern
 };
 
 

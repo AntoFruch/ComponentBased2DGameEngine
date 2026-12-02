@@ -1037,8 +1037,8 @@ add_library(lib_engine
         Scene/GameObject.h
         Scene/Transform.cpp
         Scene/Transform.h
-        Game.cpp
-        Game.h
+        App.cpp
+        App.h
         Engine.h
 
         Components/Component.h

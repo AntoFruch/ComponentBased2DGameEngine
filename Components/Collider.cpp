@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <utility>
 
-#include "GameContext.h"
+#include "AppContext.h"
 #include "Collisions/CollisionsManager.h"
 
 Collider::Collider(const sf::Vector2f& pos, const sf::Vector2f& dimensions, bool trigger)
@@ -25,13 +25,13 @@ Collider::Collider(const sf::Vector2f& pos, const sf::Vector2f& dimensions, bool
 
 Collider::~Collider()
 {
-    GameContext::instance()->collisions_manager()->unRegisterCollider(this);
+    AppContext::instance()->collisions_manager()->unRegisterCollider(this);
 }
 
 void Collider::Start()
 {
     Component::Start();
-    GameContext::instance()->collisions_manager()->registerCollider(this);
+    AppContext::instance()->collisions_manager()->registerCollider(this);
     syncWithTransform();
 }
 
@@ -42,7 +42,7 @@ void Collider::Update(const sf::Time& elapsedTime)
 
     if (!isTrigger()) return;
 
-    auto hitList = GameContext::instance()->collisions_manager()->checkTrigger(*this);
+    auto hitList = AppContext::instance()->collisions_manager()->checkTrigger(*this);
     std::unordered_set currentColliders(hitList.begin(), hitList.end());
 
     std::vector<Collider*> enterColliders;

@@ -1,18 +1,18 @@
-#include "Game.h"
+#include "App.h"
 
 #include <string>
 
-#include "GameContext.h"
+#include "AppContext.h"
 #include "Input/InputManager.h"
 #include "TGUI/AllWidgets.hpp"
 
-const sf::Time Game::TimePerFrame = sf::seconds(1.f / 60.f);
+const sf::Time App::TimePerFrame = sf::seconds(1.f / 60.f);
 
-Game::Game(const std::string& scenePath) {
-  GameContext::instance()->scene_manager()->requestLoading(scenePath);
+App::App(const std::string& scenePath) {
+  AppContext::instance()->scene_manager()->requestLoading(scenePath);
 }
 
-void Game::run() {
+void App::run() {
   sf::Clock clock;
   sf::Time timeSinceLastUpdate = sf::Time::Zero;
   mWindow.setVerticalSyncEnabled(true);
@@ -30,26 +30,26 @@ void Game::run() {
   }
 }
 
-void Game::processEvents() {
-  GameContext::instance()->input_manager()->beginFrame();
+void App::processEvents() {
+  AppContext::instance()->input_manager()->beginFrame();
   
   while (const std::optional event = mWindow.pollEvent()) {
     if (event->is<sf::Event::Closed>()) {
       mWindow.close();
     }
     if (const auto& resized = event->getIf<sf::Event::Resized>()) {
-      GameContext::instance()->render_manager()->handleResize(resized->size);
+      AppContext::instance()->render_manager()->handleResize(resized->size);
     }
-    GameContext::instance()->input_manager()->processEvents(event);
+    AppContext::instance()->input_manager()->processEvents(event);
   }
 }
 
-void Game::update(const sf::Time elapsedTime) {
-  GameContext::instance()->scene_manager()->Update(elapsedTime);
+void App::update(const sf::Time elapsedTime) {
+  AppContext::instance()->scene_manager()->Update(elapsedTime);
 }
 
-void Game::render() {
-  GameContext::instance()->render_manager()->renderAll();
+void App::render() {
+  AppContext::instance()->render_manager()->renderAll();
   //GameContext::instance()->collisions_manager()->debugDraw(mWindow);
   mWindow.display();
 }

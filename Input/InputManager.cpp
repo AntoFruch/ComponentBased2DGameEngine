@@ -4,7 +4,7 @@
 
 #include "InputManager.h"
 
-#include "GameContext.h"
+#include "AppContext.h"
 #include "Scene/SceneManager.h"
 
 InputManager::InputManager(ActionMap actions)
@@ -22,7 +22,7 @@ InputAction* InputManager::findAction(const std::string& action_name)
 
 void InputManager::processEvents(std::optional<sf::Event> event)
 {
-    GameContext::instance()->getGui()->handleEvent(*event);
+    AppContext::instance()->getGui()->handleEvent(*event);
     // We check the currently pressed keys and we put/remove them from pressed_key
     if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
         pressed_keys.insert(keyPressed->code);

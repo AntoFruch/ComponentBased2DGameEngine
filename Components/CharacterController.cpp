@@ -3,7 +3,7 @@
 //
 
 #include "CharacterController.h"
-#include "GameContext.h"
+#include "AppContext.h"
 #include "exceptions/IllegalOperationException.h"
 
 void CharacterController::Start()
@@ -19,6 +19,6 @@ void CharacterController::Start()
 
 void CharacterController::move(const sf::Vector2f& delta)
 {
-    auto newDelta = GameContext::instance()->collisions_manager()->move(*collider, delta);
+    auto newDelta = AppContext::instance()->collisions_manager()->move(*collider, delta);
     gameObject->transform.move(newDelta);
 }

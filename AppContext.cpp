@@ -2,13 +2,13 @@
 // Created by Antonin Fruchet on 15/11/2026.
 //
 
-#include "GameContext.h"
+#include "AppContext.h"
 
 #include "Parsing/ParserDispatcher.h"
 
-GameContext* GameContext::self = nullptr;
+AppContext* AppContext::self = nullptr;
 
-GameContext::GameContext(sf::RenderWindow* win, tgui::Gui* gui)
+AppContext::AppContext(sf::RenderWindow* win, tgui::Gui* gui)
 {
     self = this;
     self->window = win;
@@ -38,44 +38,44 @@ GameContext::GameContext(sf::RenderWindow* win, tgui::Gui* gui)
         );
 }
 
-GameContext* GameContext::instance()
+AppContext* AppContext::instance()
 {
     return self;
 }
 
-SceneManager* GameContext::scene_manager() const
+SceneManager* AppContext::scene_manager() const
 {
     return sceneManager.get();
 }
 
-InputManager* GameContext::input_manager() const
+InputManager* AppContext::input_manager() const
 {
     return inputManager.get();
 }
 
-RenderManager* GameContext::render_manager() const
+RenderManager* AppContext::render_manager() const
 {
     return renderManager.get();
 }
 
-ResourceManager* GameContext::resource_manager() const
+ResourceManager* AppContext::resource_manager() const
 {
     return resourceManager.get();
 }
-AnimatorTreeManager* GameContext::animator_tree_manager() const
+AnimatorTreeManager* AppContext::animator_tree_manager() const
 {
     return animatorTreeManager.get();
 }
-CollisionsManager* GameContext::collisions_manager() const
+CollisionsManager* AppContext::collisions_manager() const
 {
     return collisionsManager.get();
 }
-sf::RenderWindow* GameContext::getWindow() const
+sf::RenderWindow* AppContext::getWindow() const
 {
     return window;
 }
 
-tgui::Gui* GameContext::getGui() const
+tgui::Gui* AppContext::getGui() const
 {
     return gui;
 }

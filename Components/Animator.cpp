@@ -6,11 +6,11 @@
 
 #include "../Scene/GameObject.h"
 
-#include "GameContext.h"
+#include "AppContext.h"
 
 Animator::Animator(const std::string& graphPath)
 {
-    graph = GameContext::instance()->animator_tree_manager()->getOrParse(graphPath);
+    graph = AppContext::instance()->animator_tree_manager()->getOrParse(graphPath);
     m_parameters = graph->parameters;
     m_currentState = resolveState(graph->entry);
     m_timeCounter = sf::Time::Zero;

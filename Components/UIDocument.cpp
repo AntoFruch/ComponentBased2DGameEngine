@@ -4,7 +4,7 @@
 
 #include "UIDocument.h"
 
-#include "GameContext.h"
+#include "AppContext.h"
 
 UIDocument::~UIDocument()
 {
@@ -17,7 +17,7 @@ UIDocument::~UIDocument()
 void UIDocument::Start()
 {
     Component::Start();
-    gui = GameContext::instance()->getGui();
+    gui = AppContext::instance()->getGui();
 }
 void UIDocument::Update(const sf::Time& elapsedTime)
 {

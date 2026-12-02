@@ -5,7 +5,7 @@
 #ifndef COMPONENT_BASED_ARCH_ENGINE_H
 #define COMPONENT_BASED_ARCH_ENGINE_H
 
-#include "Game.h"
+#include "App.h"
 // What users can use
 #include "Scene/GameObject.h"
 #include "Components/CharacterController.h"
@@ -14,7 +14,7 @@
 #include "Components/Collider.h"
 #include "Components/Camera.h"
 #include "Components/UIDocument.h"
-#include "GameContext.h"
+#include "AppContext.h"
 
 
 #endif //COMPONENT_BASED_ARCH_ENGINE_H

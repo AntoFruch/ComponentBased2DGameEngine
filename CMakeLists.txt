@@ -4,8 +4,8 @@ add_library(lib_engine
         Components/Component.h
         Scene/Transform.cpp
         Scene/Transform.h
-        Game.cpp
-        Game.h
+        App.cpp
+        App.h
         Components/Renderer.cpp
         Components/Renderer.h
         Scene/SceneManager.cpp
@@ -38,8 +38,8 @@ add_library(lib_engine
         Components/UIDocument.cpp
         Components/UIDocument.h
         Components/Component.cpp
-        GameContext.cpp
-        GameContext.h
+        AppContext.cpp
+        AppContext.h
         Components/ComponentBase.h
         Rendering/ResourceManager.cpp
         Rendering/ResourceManager.h

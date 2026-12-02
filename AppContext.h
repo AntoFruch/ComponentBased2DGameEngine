@@ -13,7 +13,7 @@
 #include "Rendering/RenderManager.h"
 #include "Scene/SceneManager.h"
 
-class GameContext {
+class AppContext {
     std::unique_ptr<InputManager> inputManager;
     std::unique_ptr<RenderManager> renderManager;
     std::unique_ptr<CollisionsManager> collisionsManager;
@@ -27,14 +27,14 @@ class GameContext {
     tgui::Gui* gui{nullptr};
 
 
-    friend class Game;
-    static GameContext* self;
-    GameContext(sf::RenderWindow* win, tgui::Gui* gui);
+    friend class App;
+    static AppContext* self;
+    AppContext(sf::RenderWindow* win, tgui::Gui* gui);
 public:
-    GameContext(GameContext&) = delete;
-    void operator=(const GameContext&) = delete;
+    AppContext(AppContext&) = delete;
+    void operator=(const AppContext&) = delete;
 
-    static GameContext* instance();
+    static AppContext* instance();
 
     [[nodiscard]] SceneManager* scene_manager() const;
     [[nodiscard]] InputManager* input_manager() const;
