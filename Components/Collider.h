@@ -9,11 +9,12 @@
 #include "SFML/Graphics.hpp"
 #include <array>
 #include <functional>
+#include <unordered_set>
 
 #include "Signal.h"
 
 class Collider;
-using TriggerSignal = Signal<std::vector<Collider*>&, Collider*>;
+using TriggerSignal = Signal<std::vector<Collider*>>;
 
 class Collider : public ComponentBase<Collider> {
     sf::RectangleShape hitbox;
@@ -23,14 +24,17 @@ class Collider : public ComponentBase<Collider> {
      * true : type trigger ( no solid collisions)
      * false: type solid ( solid collisions)
      */
-    bool trigger;
+    const bool trigger;
 
     /**
      * @brief Signal emitted when a trigger collider is hit by one or multiple other colliders.
      * @param hits vector of pointers of hit targets
      * @param self pointer to the trigger
      */
-    TriggerSignal triggerSignal;
+    TriggerSignal triggerSignalEnter;
+    TriggerSignal triggerSignalStay;
+    TriggerSignal triggerSignalExit;
+    std::unordered_set<Collider*> previousColliders;
 
 public:
     Collider(const sf::Vector2f& pos, const sf::Vector2f& dimensions, bool trigger);
@@ -46,6 +50,9 @@ public:
     [[nodiscard]] bool isTrigger() const;
 
     [[nodiscard]] TriggerSignal& getTriggerSignal();
+    [[nodiscard]] TriggerSignal& getTriggerEnterSignal();
+    [[nodiscard]] TriggerSignal& getTriggerStaySignal();
+    [[nodiscard]] TriggerSignal& getTriggerExitSignal();
 
 private:
     friend class CollisionsManager;

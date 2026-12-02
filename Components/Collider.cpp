@@ -42,11 +42,41 @@ void Collider::Update(const sf::Time& elapsedTime)
 
     if (!isTrigger()) return;
 
-    if (auto hitColliders = GameContext::instance()->collisions_manager()->checkTrigger(*this);
-        !hitColliders.empty())
+    auto hitList = GameContext::instance()->collisions_manager()->checkTrigger(*this);
+    std::unordered_set currentColliders(hitList.begin(), hitList.end());
+
+    std::vector<Collider*> enterColliders;
+    std::vector<Collider*> stayColliders;
+    std::vector<Collider*> exitColliders;
+
+    // Collect all contacts by event type so each signal is emitted once per frame.
+    for (const auto& curr : currentColliders)
     {
-        triggerSignal.emit(hitColliders, this);
+        if (previousColliders.find(curr) == previousColliders.end())
+        {
+            enterColliders.push_back(curr);
+        }
+        else
+        {
+            stayColliders.push_back(curr);
+        }
     }
+
+    // 2. TriggerExit
+    for (const auto& prev : previousColliders)
+    {
+        if (currentColliders.find(prev) == currentColliders.end())
+        {
+            exitColliders.push_back(prev);
+        }
+    }
+
+    if (!enterColliders.empty()) triggerSignalEnter.emit(enterColliders);
+    if (!stayColliders.empty()) triggerSignalStay.emit(stayColliders);
+    if (!exitColliders.empty()) triggerSignalExit.emit(exitColliders);
+
+    // 3. Mise à jour de l'état pour la prochaine frame
+    previousColliders = std::move(currentColliders);
 }
 
 bool Collider::isTrigger() const
@@ -172,7 +202,22 @@ bool Collider::intersects(const Collider& other) const
 
 TriggerSignal& Collider::getTriggerSignal()
 {
-    return triggerSignal;
+    return triggerSignalEnter;
+}
+
+TriggerSignal& Collider::getTriggerEnterSignal()
+{
+    return triggerSignalEnter;
+}
+
+TriggerSignal& Collider::getTriggerStaySignal()
+{
+    return triggerSignalStay;
+}
+
+TriggerSignal& Collider::getTriggerExitSignal()
+{
+    return triggerSignalExit;
 }
 
 void Collider::debugDraw(sf::RenderWindow& window)

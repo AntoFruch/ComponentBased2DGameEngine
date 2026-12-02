@@ -25,7 +25,9 @@ public:
      */
     virtual void Update(const sf::Time& elapsedTime);
 
-    virtual void OnTriggerEnter(std::vector<Collider*>&, Collider*);
+    virtual void OnTriggerEnter(std::vector<Collider*>);
+    virtual void OnTriggerStay(std::vector<Collider*>);
+    virtual void OnTriggerExit(std::vector<Collider*>);
 
     /**
      * @brief Changes the parent GameObject to go

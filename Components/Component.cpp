@@ -10,7 +10,9 @@ void Component::Start()
 {
     if (Collider* collider = gameObject->getComponent<Collider>(); collider!=nullptr)
     {
-        collider->getTriggerSignal().connect(this, &Component::OnTriggerEnter);
+        collider->getTriggerEnterSignal().connect(this, &Component::OnTriggerEnter);
+        collider->getTriggerStaySignal().connect(this, &Component::OnTriggerStay);
+        collider->getTriggerExitSignal().connect(this, &Component::OnTriggerExit);
     }
 }
 
@@ -23,7 +25,15 @@ void Component::setParent(GameObject* go)
     gameObject = go;
 }
 
-void Component::OnTriggerEnter(std::vector<Collider*>&, Collider*)
+void Component::OnTriggerEnter(std::vector<Collider*>)
+{
+}
+
+void Component::OnTriggerStay(std::vector<Collider*>)
+{
+}
+
+void Component::OnTriggerExit(std::vector<Collider*>)
 {
 
 }
