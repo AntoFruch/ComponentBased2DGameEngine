@@ -30,8 +30,8 @@ add_library(lib_engine
         Components/Camera.h
         Rendering/RenderManager.cpp
         Rendering/RenderManager.h
-        Scene/ComponentFactory.cpp
-        Scene/ComponentFactory.h
+        Components/ComponentFactory.cpp
+        Components/ComponentFactory.h
         Engine.h
         Scene/Scene.cpp
         Scene/Scene.h

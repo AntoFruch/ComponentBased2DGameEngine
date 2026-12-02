@@ -5,7 +5,7 @@
 #ifndef COMPONENT_BASED_ARCH_ANIMATOR_H
 #define COMPONENT_BASED_ARCH_ANIMATOR_H
 #include "Animation/AnimatorGraph.h"
-#include "Scene/ComponentFactory.h"
+#include "ComponentFactory.h"
 #include "Renderer.h"
 #include <functional>
 #include "ComponentBase.h"

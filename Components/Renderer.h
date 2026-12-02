@@ -8,7 +8,7 @@
 #include <string>
 
 #include "ComponentBase.h"
-#include "Scene/ComponentFactory.h"
+#include "ComponentFactory.h"
 #include "SFML/Graphics.hpp"
 
 

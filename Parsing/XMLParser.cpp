@@ -4,7 +4,7 @@
 
 #include "XMLParser.h"
 
-#include "Scene/ComponentFactory.h"
+#include "Components/ComponentFactory.h"
 #include "Scene/PrefabManager.h"
 #include "Input/StringToKeyMap.h"
 #include <any>

@@ -1059,8 +1059,8 @@ add_library(lib_engine
         Scene/Scene.h
         Scene/SceneManager.cpp
         Scene/SceneManager.h
-        Scene/ComponentFactory.cpp
-        Scene/ComponentFactory.h
+        Components/ComponentFactory.cpp
+        Components/ComponentFactory.h
 
         Input/InputManager.cpp
         Input/InputManager.h
