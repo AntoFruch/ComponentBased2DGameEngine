@@ -39,8 +39,8 @@ void Scene::instantiate(std::vector<std::unique_ptr<GameObject>>& list)
 {
     for (auto& go : list)
     {
-        mObjects.push_back(std::move(go));
         go->start();
+        mObjects.push_back(std::move(go));
     }
     list.clear();
 }

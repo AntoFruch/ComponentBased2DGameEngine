@@ -36,6 +36,7 @@ public:
     void Start() override;
     void Update(const sf::Time& elapsedTime) override;
     void setParam(const std::string& label, const std::variant<bool, float>& value);
+    [[nodiscard]] bool isPlayingAction() const;
     void registerAnimationEvent(const std::string& animationState, int triggerFrame, EventCallback cbFunc);
 
 

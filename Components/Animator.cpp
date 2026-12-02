@@ -50,6 +50,11 @@ void Animator::setParam(const std::string& label, const std::variant<bool, float
     }
 }
 
+bool Animator::isPlayingAction() const
+{
+    return !m_currentState->breakable;
+}
+
 void Animator::registerAnimationEvent(const std::string &animationState,
                                       int triggerFrame,
                                       EventCallback cbFunc) {
