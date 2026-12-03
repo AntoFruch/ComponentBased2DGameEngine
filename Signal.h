@@ -35,6 +35,7 @@ int Signal<Args...>::connect(EntityT* instance, MethodPtr<EntityT> method)
     m_callbacks.try_emplace(m_callbacks.size(), [instance, method](Args... args) {
             (instance->*method)(args...);
     });
+    return m_callbacks.size();
 }
 
 template <typename... Args>
