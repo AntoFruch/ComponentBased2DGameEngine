@@ -14,13 +14,14 @@ class Signal {
     using MethodPtr = void(EntityT::*)(Args...);
     using Callback = std::function<void(Args...)>;
 
-    std::vector<Callback> m_callbacks;
+    std::unordered_map<int, Callback> m_callbacks;
 
 public:
     Signal()=default;
 
     template<typename EntityT>
-    void connect(EntityT* instance, MethodPtr<EntityT> method);
+    int connect(EntityT* instance, MethodPtr<EntityT> method);
+    void disconnect(int connectionId);
 
     void emit(Args...) const;
 };
@@ -29,11 +30,17 @@ public:
 
 template <typename ... Args>
 template <typename EntityT>
-void Signal<Args...>::connect(EntityT* instance, MethodPtr<EntityT> method)
+int Signal<Args...>::connect(EntityT* instance, MethodPtr<EntityT> method)
 {
-    m_callbacks.push_back([instance, method](Args... args) {
+    m_callbacks.try_emplace(m_callbacks.size(), [instance, method](Args... args) {
             (instance->*method)(args...);
     });
+}
+
+template <typename... Args>
+void Signal<Args...>::disconnect(int connectionId)
+{
+    m_callbacks.erase(connectionId);
 }
 
 template <typename ... Args>

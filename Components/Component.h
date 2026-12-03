@@ -9,9 +9,12 @@ class GameObject;
 class Collider;
 
 class Component {
+    int colliderEnterConnectionId;
+    int colliderStayConnectionId;
+    int colliderExitConnectionId;
 public:
     explicit Component()=default;
-    virtual ~Component()=default;
+    virtual ~Component();
 
     GameObject* gameObject;
     /**

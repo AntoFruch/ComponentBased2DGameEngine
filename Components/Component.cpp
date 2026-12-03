@@ -6,13 +6,23 @@
 #include "Scene/GameObject.h"
 #include "Components/Collider.h"
 
+Component::~Component()
+{
+    if (Collider* collider = gameObject->getComponent<Collider>(); collider!=nullptr)
+    {
+        collider->getTriggerEnterSignal().disconnect(colliderEnterConnectionId);
+        collider->getTriggerStaySignal().disconnect(colliderStayConnectionId);
+        collider->getTriggerExitSignal().disconnect(colliderExitConnectionId);
+    }
+}
+
 void Component::Start()
 {
     if (Collider* collider = gameObject->getComponent<Collider>(); collider!=nullptr)
     {
-        collider->getTriggerEnterSignal().connect(this, &Component::OnTriggerEnter);
-        collider->getTriggerStaySignal().connect(this, &Component::OnTriggerStay);
-        collider->getTriggerExitSignal().connect(this, &Component::OnTriggerExit);
+        colliderEnterConnectionId = collider->getTriggerEnterSignal().connect(this, &Component::OnTriggerEnter);
+        colliderStayConnectionId = collider->getTriggerStaySignal().connect(this, &Component::OnTriggerStay);
+        colliderExitConnectionId = collider->getTriggerExitSignal().connect(this, &Component::OnTriggerExit);
     }
 }
 
