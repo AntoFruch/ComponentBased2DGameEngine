@@ -46,7 +46,7 @@ void Signal<Args...>::disconnect(int connectionId)
 template <typename ... Args>
 void Signal<Args...>::emit(Args... args) const
 {
-    for (const auto& callback : m_callbacks) {
+    for (const auto& [id, callback] : m_callbacks) {
         callback(args...);
     }
 }
