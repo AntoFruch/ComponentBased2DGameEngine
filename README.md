@@ -530,11 +530,11 @@ Il fournit notamment une méthode `move(...)` qui déplace le `GameObject` en re
 
 Base pour créer une interface TGUI.
 
-```xml
-<Component name="UIDocument"/>
-```
-
-En pratique, on hérite de `UIDocument` pour créer une UI concrète: menu, barre de vie, panneau de dialogue, etc.
+En pratique, on hérite de `UIDocumentBase<Derived>` pour créer une UI concrète:
+menu, barre de vie, panneau de dialogue, etc. Cette base CRTP préserve le type
+concret lors du clonage d'un prefab. `UIDocument` fournit le cycle de vie TGUI,
+mais n'implémente pas `clone()` et ne peut donc pas être utilisé comme composant
+concret.
 
 ## Système de rendu
 
@@ -739,7 +739,9 @@ Le composant moteur `UIDocument` fournit:
 Exemple de composant UI:
 
 ```cpp
-class MainMenuLikeUI : public UIDocument {
+#include "Components/UIDocumentBase.h"
+
+class MainMenuLikeUI : public UIDocumentBase<MainMenuLikeUI> {
 public:
     void Start() override;
 };
@@ -758,6 +760,11 @@ void MainMenuLikeUI::Start()
     addElement(button, "PlayButton");
 }
 ```
+
+Les composants UI personnalisés doivent hériter de `UIDocumentBase<Derived>`
+(`Components/UIDocumentBase.h`). `UIDocument` fournit les fonctions de document
+TGUI, tandis que `UIDocumentBase<Derived>` implémente `clone()` en construisant
+le type dérivé concret grâce au CRTP.
 
 Une UI concrète doit être enregistrée dans `ComponentFactory` comme n'importe quel composant.
 
@@ -854,6 +861,42 @@ Les scripts projet peuvent utiliser:
 
 Pour des besoins globaux, le projet peut créer ses propres managers dans `assets/scripts`.
 
+### Signaux entre composants
+
+`Signal<Args...>` permet à un composant d'annoncer un événement sans appeler
+directement le code qui y réagit. Déclarez le signal dans l'émetteur, connectez
+un pointeur de composant et une de ses méthodes, puis appelez `emit(...)` au
+moment de l'événement:
+
+```cpp
+class Enemy : public ComponentBase<Enemy> {
+public:
+    Signal<> died;
+
+    void die()
+    {
+        died.emit();
+        gameObject->destroySelf();
+    }
+};
+
+class Spawner : public ComponentBase<Spawner> {
+public:
+    void onEnemyDied() { enemyAlive = false; }
+    void watch(Enemy* enemy) {
+        enemy->died.connect(this, &Spawner::onEnemyDied);
+    }
+
+private:
+    bool enemyAlive{true};
+};
+```
+
+Les paramètres sont typés par le signal: `Signal<int>` s'abonne à une méthode
+`void onValueChanged(int)`. Les connexions gardent un pointeur non propriétaire
+vers l'abonné; celui-ci doit rester vivant tant que le signal peut être émis.
+L'implémentation actuelle ne propose pas de déconnexion automatique.
+
 ## Ajouter une nouvelle entité
 
 Une entité est généralement un prefab composé de plusieurs composants.
@@ -928,7 +971,7 @@ La scène peut ensuite charger cette map avec:
 
 Etapes:
 
-1. Créer une classe qui hérite de `UIDocument`.
+1. Créer une classe qui hérite de `UIDocumentBase<NomDeLaClasse>` (depuis `Components/UIDocumentBase.h`).
 2. Créer les widgets dans `Start()`.
 3. Mettre à jour les valeurs dynamiques dans `Update()`.
 4. Enregistrer le composant dans `ComponentFactory`.
@@ -939,7 +982,7 @@ Etapes:
 Exemple:
 
 ```cpp
-class DialogueBox : public UIDocument {
+class DialogueBox : public UIDocumentBase<DialogueBox> {
     tgui::Label::Ptr text;
 
 public:
@@ -1053,6 +1096,7 @@ add_library(lib_engine
         Components/Camera.cpp
         Components/Camera.h
         Components/UIDocument.cpp
+        Components/UIDocumentBase.h
         Components/UIDocument.h
 
         Scene/Scene.cpp
@@ -1310,7 +1354,7 @@ Au lancement, le composant `Spinner` est enregistré avant `main()`, la scène X
 - Gardez les chemins de ressources relatifs à `resources/`.
 - Vérifiez que le nom XML du composant correspond exactement au nom enregistré dans `ComponentFactory`.
 - Préférez des composants petits et spécialisés plutôt qu'un seul gros script.
-- Pour une UI concrète, héritez de `UIDocument`.
+- Pour une UI concrète, héritez de `UIDocumentBase<Derived>`.
 - Pour un comportement visible, combinez souvent `Renderer`, `Animator`, `Collider` et un composant custom.
 
 

@@ -50,6 +50,6 @@ void App::update(const sf::Time elapsedTime) {
 
 void App::render() {
   AppContext::instance()->render_manager()->renderAll();
-  //GameContext::instance()->collisions_manager()->debugDraw(mWindow);
+  //AppContext::instance()->collisions_manager()->debugDraw(mWindow);
   mWindow.display();
 }

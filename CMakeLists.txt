@@ -54,6 +54,7 @@ add_library(lib_engine
         Animation/AnimatorTreeManager.cpp
         Animation/AnimatorTreeManager.h
         Signal.h
+        Components/UIDocumentBase.h
 )
 
 target_include_directories(lib_engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

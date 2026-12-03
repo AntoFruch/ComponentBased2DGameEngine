@@ -5,11 +5,10 @@
 #ifndef COMPONENT_BASED_ARCH_UIDOCUMENT_H
 #define COMPONENT_BASED_ARCH_UIDOCUMENT_H
 
-#include "Engine.h"
 #include "ComponentFactory.h"
+#include "TGUI/Backend/SFML-Graphics.hpp"
 
-
-class UIDocument : public ComponentBase<UIDocument> {
+class UIDocument : public Component {
     tgui::Gui* gui;
 
 protected:
@@ -28,12 +27,6 @@ public:
 
     void moveToBack();
     void moveToFront();
-
-
-private:
-    static inline bool s_registered = ComponentFactory::Register("UIDocument", {}, [](ComponentFactory::AttributeMap attr) -> std::unique_ptr<Component> {
-        return std::make_unique<UIDocument>();
-    });
 };
 
 

@@ -8,12 +8,13 @@
 #include "App.h"
 // What users can use
 #include "Scene/GameObject.h"
+#include "Components/ComponentBase.h"
 #include "Components/CharacterController.h"
 #include "Components/Renderer.h"
 #include "Components/Animator.h"
 #include "Components/Collider.h"
 #include "Components/Camera.h"
-#include "Components/UIDocument.h"
+#include "Components/UIDocumentBase.h"
 #include "AppContext.h"
 
 
