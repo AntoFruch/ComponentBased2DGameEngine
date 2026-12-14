@@ -6,6 +6,8 @@
 #define COMPONENT_BASED_ARCH_ENGINE_H
 
 #include "App.h"
+#include "Host/SfmlHost.h"
+#include "Host/EngineHost.h"
 // What users can use
 #include "Scene/GameObject.h"
 #include "Components/ComponentBase.h"

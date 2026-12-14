@@ -37,6 +37,7 @@ add_library(CBGE-2D
     src/Animation/AnimatorTreeManager.cpp
     src/App.cpp
     src/AppContext.cpp
+    src/Host/SfmlHost.cpp
     src/Collisions/CollisionsManager.cpp
     src/Components/Animator.cpp
     src/Components/Camera.cpp

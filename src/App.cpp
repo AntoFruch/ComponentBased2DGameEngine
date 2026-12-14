@@ -3,45 +3,33 @@
 #include <string>
 
 #include "CBGE-2D/AppContext.h"
+#include "CBGE-2D/Host/SfmlHost.h"
 #include "CBGE-2D/Input/InputManager.h"
-#include "TGUI/AllWidgets.hpp"
 
-const sf::Time App::TimePerFrame = sf::seconds(1.f / 60.f);
-
-App::App(const std::string& scenePath) {
+App::App(EngineHost& host, const std::string& scenePath)
+    : mHost(host),
+      mCtx(mHost.renderTarget(), mHost.gui(), [this] { mHost.requestClose(); })
+{
   AppContext::instance()->scene_manager()->requestLoading(scenePath);
 }
 
 void App::run() {
-  sf::Clock clock;
-  sf::Time timeSinceLastUpdate = sf::Time::Zero;
-  mWindow.setVerticalSyncEnabled(true);
-  while (mWindow.isOpen()) {
-    sf::Time elapsedTime = clock.restart();
-    timeSinceLastUpdate += elapsedTime;
-    while (timeSinceLastUpdate > TimePerFrame) {
-      timeSinceLastUpdate -= TimePerFrame;
-
-      processEvents();
-      update(TimePerFrame);
-    }
-
-    render();
-  }
+  mHost.run(
+      [this](const sf::Event& event) { processEvent(event); },
+      [this] { beginFrame(); },
+      [this](sf::Time elapsedTime) { update(elapsedTime); },
+      [this](sf::RenderTarget&) { render(); });
 }
 
-void App::processEvents() {
-  AppContext::instance()->input_manager()->beginFrame();
-  
-  while (const std::optional event = mWindow.pollEvent()) {
-    if (event->is<sf::Event::Closed>()) {
-      mWindow.close();
-    }
-    if (const auto& resized = event->getIf<sf::Event::Resized>()) {
-      AppContext::instance()->render_manager()->handleResize(resized->size);
-    }
-    AppContext::instance()->input_manager()->processEvents(event);
+void App::processEvent(const sf::Event& event) {
+  if (const auto* resized = event.getIf<sf::Event::Resized>()) {
+    AppContext::instance()->render_manager()->handleResize(resized->size);
   }
+  AppContext::instance()->input_manager()->processEvents(event);
+}
+
+void App::beginFrame() {
+  AppContext::instance()->input_manager()->beginFrame();
 }
 
 void App::update(const sf::Time elapsedTime) {
@@ -50,6 +38,5 @@ void App::update(const sf::Time elapsedTime) {
 
 void App::render() {
   AppContext::instance()->render_manager()->renderAll();
-  //AppContext::instance()->collisions_manager()->debugDraw(mWindow);
-  mWindow.display();
+  //AppContext::instance()->collisions_manager()->debugDraw(*AppContext::instance()->getTarget());
 }
