@@ -34,7 +34,7 @@ public:
 
     void Start() override;
     void Update(const sf::Time& elapsedTime) override;
-    void render(sf::RenderWindow& window) const;
+    void render(sf::RenderTarget& target) const;
 
     void setCutRectPos(unsigned int x, unsigned int y);
 

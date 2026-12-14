@@ -13,8 +13,8 @@
 
 #include <tuple>
 
-RenderManager::RenderManager(sf::RenderWindow* win, tgui::Gui* gui, float referenceHeight)
-    : window(win), gui(gui), referenceHeight(referenceHeight)
+RenderManager::RenderManager(sf::RenderTarget& tgt, tgui::Gui* gui, float referenceHeight)
+    : target(tgt), gui(gui), referenceHeight(referenceHeight)
 {
     tgui::Texture::setDefaultSmooth(false);
 }
@@ -31,7 +31,7 @@ void RenderManager::unregisterRenderer(const Renderer* renderer)
 
 void RenderManager::renderAll()
 {
-    window->clear();
+    target.clear();
 
     // best sorting algo for almost sorted lists;
     std::ranges::sort(mRenderers, std::less{}, [](const Renderer* r) {
@@ -39,10 +39,10 @@ void RenderManager::renderAll()
     });
 
     if (mainCamera){
-        mainCamera->applyView(*window);
+        mainCamera->applyView(target);
         for (auto& renderer : mRenderers)
         {
-            renderer->render(*window);
+            renderer->render(target);
         }
     }
 
@@ -52,7 +52,7 @@ void RenderManager::renderAll()
 void RenderManager::setMainCamera(Camera* cam)
 {
     mainCamera = cam;
-    handleResize(window->getSize());
+    handleResize(target.getSize());
 }
 
 void RenderManager::unsetMainCamera(const Camera* cam)

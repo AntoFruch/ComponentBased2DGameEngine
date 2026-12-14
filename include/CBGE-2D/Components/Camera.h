@@ -19,7 +19,7 @@ public:
     void Start() override;
     void Update(const sf::Time& elapsedTime) override;
 
-    void applyView(sf::RenderWindow& window) const;
+    void applyView(sf::RenderTarget& target) const;
 
     void updateSize(sf::Vector2u size);
 

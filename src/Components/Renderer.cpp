@@ -47,9 +47,9 @@ void Renderer::Update(const sf::Time& elapsedTime)
     mShape.setScale(gameObject->transform.getWorldScale());
 }
 
-void Renderer::render(sf::RenderWindow& window) const
+void Renderer::render(sf::RenderTarget& target) const
 {
-    window.draw(mShape);
+    target.draw(mShape);
 }
 
 void Renderer::setCutRectPos(unsigned int x, unsigned int y)

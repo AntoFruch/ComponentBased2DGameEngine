@@ -30,7 +30,7 @@ private:
 
     sf::RenderWindow mWindow{sf::VideoMode({W_WIDTH, W_HEIGHT}), "SFML Application"};
     tgui::Gui gui{mWindow};
-    AppContext mCtx{&mWindow, &gui}; //Raii Pattern
+    AppContext mCtx{mWindow, &gui, [this] { mWindow.close(); }}; //Raii Pattern
 };
 
 

@@ -8,11 +8,10 @@
 
 AppContext* AppContext::self = nullptr;
 
-AppContext::AppContext(sf::RenderWindow* win, tgui::Gui* gui)
+AppContext::AppContext(sf::RenderTarget& target, tgui::Gui* gui, std::function<void()> closeWindow)
+: target(target), closeWindow(std::move(closeWindow)), gui(gui)
 {
     self = this;
-    self->window = win;
-    self->gui = gui;
 
     self->parser = std::make_unique<ParserDispatcher>();
 
@@ -22,7 +21,7 @@ AppContext::AppContext(sf::RenderWindow* win, tgui::Gui* gui)
         parser.get());
 
     self->renderManager = std::make_unique<RenderManager>(
-        win, gui, 480.f
+        target, gui, 480.f
         );
 
     self->inputManager = std::make_unique<InputManager>(
@@ -70,9 +69,14 @@ CollisionsManager* AppContext::collisions_manager() const
 {
     return collisionsManager.get();
 }
-sf::RenderWindow* AppContext::getWindow() const
+sf::RenderTarget* AppContext::getTarget() const
 {
-    return window;
+    return &target;
+}
+
+void AppContext::requestWindowClose() const
+{
+    if (closeWindow) closeWindow();
 }
 
 tgui::Gui* AppContext::getGui() const

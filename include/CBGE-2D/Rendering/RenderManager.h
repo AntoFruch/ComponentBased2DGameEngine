@@ -15,13 +15,13 @@
 class RenderManager {
     std::vector<Renderer*> mRenderers;
     Camera* mainCamera{nullptr};
-    sf::RenderWindow* window;
+    sf::RenderTarget& target;
     tgui::Gui* gui;
 
 public:
     const float referenceHeight{480.f};
 
-    RenderManager(sf::RenderWindow* win, tgui::Gui* gui, float referenceHeight);
+    RenderManager(sf::RenderTarget& win, tgui::Gui* gui, float referenceHeight);
 
     void registerRenderer(Renderer*);
     void unregisterRenderer(const Renderer*);

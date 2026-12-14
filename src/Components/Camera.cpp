@@ -32,7 +32,7 @@ void Camera::updateSize(sf::Vector2u size)
     m_view.setSize(sf::Vector2f{newWidth, AppContext::instance()->render_manager()->referenceHeight});
 }
 
-void Camera::applyView(sf::RenderWindow& window) const
+void Camera::applyView(sf::RenderTarget& target) const
 {
-    window.setView(m_view);
+    target.setView(m_view);
 }

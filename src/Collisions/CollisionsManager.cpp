@@ -88,15 +88,15 @@ std::vector<Collider*> CollisionsManager::checkTrigger(Collider& collider)
     return hitColliders;
 }
 
-void CollisionsManager::debugDraw(sf::RenderWindow& window)
+void CollisionsManager::debugDraw(sf::RenderTarget& target)
 {
     for (const auto& col:solidColliders)
     {
-        col->debugDraw(window);
+        col->debugDraw(target);
     }
     for (const auto& col:triggersColliders)
     {
-        col->debugDraw(window);
+        col->debugDraw(target);
     }
 }
 

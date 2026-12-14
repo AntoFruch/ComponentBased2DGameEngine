@@ -215,7 +215,7 @@ TriggerSignal& Collider::getTriggerExitSignal()
     return triggerSignalExit;
 }
 
-void Collider::debugDraw(sf::RenderWindow& window)
+void Collider::debugDraw(sf::RenderTarget& target)
 {
-    window.draw(hitbox);
+    target.draw(hitbox);
 }

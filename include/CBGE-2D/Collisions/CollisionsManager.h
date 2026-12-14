@@ -20,7 +20,7 @@ public:
     sf::Vector2f move(Collider& collider, const sf::Vector2f& delta);
     std::vector<Collider*> checkTrigger(Collider& collider);
 
-    void debugDraw(sf::RenderWindow& window);
+    void debugDraw(sf::RenderTarget& target);
 };
 
 #endif //COMPONENT_BASED_ARCH_COLLISIONSMANAGER_H

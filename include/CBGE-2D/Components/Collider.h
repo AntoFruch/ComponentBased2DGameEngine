@@ -63,7 +63,7 @@ private:
     std::array<sf::Vector2f, 4> getWorldCorners() const;
     bool intersects(const Collider& other) const;
 
-    void debugDraw(sf::RenderWindow& window);
+    void debugDraw(sf::RenderTarget& target);
 
     static inline bool s_registered = ComponentFactory::Register("Collider", {
         {"x", "0"},

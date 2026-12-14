@@ -5,6 +5,7 @@
 #ifndef COMPONENT_BASED_ARCH_GAMECONTEXT_H
 #define COMPONENT_BASED_ARCH_GAMECONTEXT_H
 #include <memory>
+#include <functional>
 
 #include "Animation/AnimatorTreeManager.h"
 #include "Collisions/CollisionsManager.h"
@@ -23,13 +24,14 @@ class AppContext {
 
     std::unique_ptr<Parser> parser;
 
-    sf::RenderWindow* window{nullptr};
+    sf::RenderTarget& target;
+    std::function<void()> closeWindow;
     tgui::Gui* gui{nullptr};
 
 
     friend class App;
     static AppContext* self;
-    AppContext(sf::RenderWindow* win, tgui::Gui* gui);
+    AppContext(sf::RenderTarget& target, tgui::Gui* gui, std::function<void()> closeWindow);
 public:
     AppContext(AppContext&) = delete;
     void operator=(const AppContext&) = delete;
@@ -42,7 +44,8 @@ public:
     [[nodiscard]] ResourceManager* resource_manager() const;
     [[nodiscard]] AnimatorTreeManager* animator_tree_manager() const;
     [[nodiscard]] CollisionsManager* collisions_manager() const;
-    [[nodiscard]] sf::RenderWindow* getWindow() const;
+    [[nodiscard]] sf::RenderTarget* getTarget() const;
+    void requestWindowClose() const;
 
     [[nodiscard]] tgui::Gui* getGui() const;
 };
