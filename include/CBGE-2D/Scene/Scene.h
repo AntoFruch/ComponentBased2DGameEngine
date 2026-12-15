@@ -6,7 +6,6 @@
 #define COMPONENT_BASED_ARCH_SCENE_H
 
 #include "Scene/GameObject.h"
-#include "TGUI/Backend/SFML-Graphics.hpp"
 
 class Scene {
     std::vector<std::unique_ptr<GameObject>> mObjects;

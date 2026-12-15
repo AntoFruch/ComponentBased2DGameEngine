@@ -8,6 +8,7 @@
 #include "CBGE-2D/Scene/PrefabManager.h"
 #include "CBGE-2D/Input/StringToKeyMap.h"
 #include <any>
+#include <iostream>
 
 // Scene
 std::vector<std::unique_ptr<GameObject>> parseGameObject(const pugi::xml_node& rootNode)
