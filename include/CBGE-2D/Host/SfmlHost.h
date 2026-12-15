@@ -14,7 +14,6 @@ public:
 
     sf::RenderWindow& window();
     sf::RenderTarget& renderTarget() override;
-    tgui::Gui* gui() override;
     void requestClose() override;
 
     void run(const EventHandler& handleEvent,
@@ -24,7 +23,6 @@ public:
 
 private:
     sf::RenderWindow mWindow;
-    tgui::Gui mGui;
 };
 
 #endif // CBGE_2D_SFML_HOST_H

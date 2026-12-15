@@ -27,6 +27,7 @@ private:
     void render();
 
     EngineHost& mHost;
+    tgui::Gui mGui;
     AppContext mCtx;
 };
 

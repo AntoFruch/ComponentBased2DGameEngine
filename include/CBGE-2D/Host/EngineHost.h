@@ -16,7 +16,6 @@ public:
 
     virtual ~EngineHost() = default;
     virtual sf::RenderTarget& renderTarget() = 0;
-    virtual tgui::Gui* gui() = 0;
     virtual void requestClose() = 0;
     virtual void run(const EventHandler& handleEvent,
                      const FrameBeginHandler& beginFrame,

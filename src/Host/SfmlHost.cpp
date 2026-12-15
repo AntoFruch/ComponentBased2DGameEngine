@@ -1,7 +1,7 @@
 #include "CBGE-2D/Host/SfmlHost.h"
 
 SfmlHost::SfmlHost(const sf::Vector2u size, const sf::String& title)
-    : mWindow(sf::VideoMode(size), title), mGui(mWindow)
+    : mWindow(sf::VideoMode(size), title)
 {}
 
 sf::RenderWindow& SfmlHost::window()
@@ -12,11 +12,6 @@ sf::RenderWindow& SfmlHost::window()
 sf::RenderTarget& SfmlHost::renderTarget()
 {
     return mWindow;
-}
-
-tgui::Gui* SfmlHost::gui()
-{
-    return &mGui;
 }
 
 void SfmlHost::requestClose()

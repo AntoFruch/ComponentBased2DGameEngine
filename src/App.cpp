@@ -8,7 +8,8 @@
 
 App::App(EngineHost& host, const std::string& scenePath)
     : mHost(host),
-      mCtx(mHost.renderTarget(), mHost.gui(), [this] { mHost.requestClose(); })
+      mGui(mHost.renderTarget()),
+      mCtx(mHost.renderTarget(), &mGui, [this] { mHost.requestClose(); })
 {
   AppContext::instance()->scene_manager()->requestLoading(scenePath);
 }
